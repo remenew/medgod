@@ -1,0 +1,897 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "source": "《中医内科学》及中医经典文献",
+    "description": "中医疾病数据库，包含发病概率与医治难度分级"
+  },
+  "probabilityLevels": {
+    "common": { "name": "常见病", "weight": 50, "description": "日常多发病症" },
+    "uncommon": { "name": "少发病", "weight": 30, "description": "偶见病症" },
+    "rare": { "name": "罕见病", "weight": 15, "description": "少见疑难病症" },
+    "veryRare": { "name": "极罕见", "weight": 5, "description": "极为罕见的奇难杂症" }
+  },
+  "difficultyLevels": {
+    "easy": { "name": "容易", "turns": "3-5", "healTarget": 30, "description": "普通郎中可治" },
+    "normal": { "name": "一般", "turns": "5-8", "healTarget": 50, "description": "需有经验医者" },
+    "hard": { "name": "较难", "turns": "8-12", "healTarget": 70, "description": "需良医诊治" },
+    "veryHard": { "name": "极难", "turns": "12-18", "healTarget": 90, "description": "需名医出手" },
+    "terminal": { "name": "绝症", "turns": "18+", "healTarget": 100, "description": "九死一生，唯有神医" }
+  },
+  "categories": {
+    "external": "外感病证",
+    "internal": "内伤杂病",
+    "lung": "肺系病证",
+    "heart": "心系病证",
+    "spleen": "脾胃病证",
+    "liver": "肝胆病证",
+    "kidney": "肾系病证",
+    "qi": "气血津液病证",
+    "limb": "肢体经络病证"
+  },
+  "diseases": [
+    {
+      "id": "cold_wind_cold",
+      "name": "风寒感冒",
+      "category": "external",
+      "probability": "common",
+      "difficulty": "easy",
+      "symptoms": ["恶寒重", "发热轻", "无汗", "头痛", "肢体酸痛", "鼻塞声重", "流清涕"],
+      "mainSymptom": "恶寒发热，无汗头痛",
+      "pathology": "风寒之邪外袭，肺卫失宣",
+      "standardTherapy": {
+        "name": "荆防达表汤",
+        "description": "辛温解表，宣肺散寒",
+        "cards": ["jingjie", "fangfeng", "zisu", "shengjiang"]
+      },
+      "folkRemedy": {
+        "name": "葱姜红糖汤",
+        "description": "生姜三片，葱白三根，红糖适量，水煎服",
+        "effect": "轻微解表散寒"
+      },
+      "secretRemedy": {
+        "name": "神仙粥",
+        "description": "糯米、生姜、葱白同煮，入米醋半盏，趁热服",
+        "effect": "发汗解表，疗效显著"
+      },
+      "attackDeck": [
+        { "id": "chill", "name": "寒气攻心", "damage": 12 },
+        { "id": "headache", "name": "头痛欲裂", "damage": 10 },
+        { "id": "sneeze", "name": "喷嚏不止", "damage": 8 },
+        { "id": "cough", "name": "咳嗽声重", "damage": 10 }
+      ],
+      "baseHealth": 40,
+      "targetHealth": 70,
+      "intentPreview": true
+    },
+    {
+      "id": "cold_wind_heat",
+      "name": "风热感冒",
+      "category": "external",
+      "probability": "common",
+      "difficulty": "easy",
+      "symptoms": ["发热重", "微恶风", "头胀痛", "面赤", "咽喉红肿疼痛", "咳嗽痰黄", "流黄浊涕"],
+      "mainSymptom": "发热咽痛，咳嗽痰黄",
+      "pathology": "风热犯表，肺卫失和",
+      "standardTherapy": {
+        "name": "银翘散",
+        "description": "辛凉解表，清热解毒",
+        "cards": ["jinyinhua", "lianqiao", "bohe", "jiegeng"]
+      },
+      "folkRemedy": {
+        "name": "菊花薄荷茶",
+        "description": "菊花、薄荷叶泡水代茶饮",
+        "effect": "清热利咽"
+      },
+      "secretRemedy": {
+        "name": "三黄石膏汤",
+        "description": "黄芩、黄连、黄柏配石膏，清热之力倍增",
+        "effect": "泻火解毒，退热神效"
+      },
+      "attackDeck": [
+        { "id": "fever", "name": "发热口渴", "damage": 15 },
+        { "id": "sore_throat", "name": "咽喉肿痛", "damage": 12 },
+        { "id": "cough", "name": "咳嗽痰黄", "damage": 10 },
+        { "id": "yellow_phlegm", "name": "痰黄黏稠", "damage": 8 }
+      ],
+      "baseHealth": 45,
+      "targetHealth": 75,
+      "intentPreview": true
+    },
+    {
+      "id": "cough_wind_cold",
+      "name": "风寒咳嗽",
+      "category": "lung",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["咳嗽声重", "气急", "咽痒", "咳痰稀白", "常伴鼻塞流清涕", "恶寒"],
+      "mainSymptom": "咳嗽声重，痰稀白",
+      "pathology": "风寒袭肺，肺气失宣",
+      "standardTherapy": {
+        "name": "三拗汤合止嗽散",
+        "description": "疏风散寒，宣肺止咳",
+        "cards": ["mahuang", "xingren", "gancao", "zisuzi"]
+      },
+      "folkRemedy": {
+        "name": "萝卜蜂蜜水",
+        "description": "白萝卜切片煮水，调入蜂蜜服用",
+        "effect": "润肺止咳"
+      },
+      "secretRemedy": {
+        "name": "紫金丹",
+        "description": "砒石、淡豆豉为丸，冷茶送服",
+        "effect": "峻逐寒饮，止嗽奇效（有毒慎用）"
+      },
+      "attackDeck": [
+        { "id": "cough", "name": "咳嗽声重", "damage": 15 },
+        { "id": "white_phlegm", "name": "痰白稀薄", "damage": 10 },
+        { "id": "chill", "name": "恶寒畏风", "damage": 12 },
+        { "id": "nasal_congestion", "name": "鼻塞声重", "damage": 8 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "asthma_cold",
+      "name": "冷哮",
+      "category": "lung",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["喉中哮鸣如水鸡声", "呼吸急促", "喘憋气逆", "胸膈满闷", "痰白而黏", "面色青晦", "形寒怕冷"],
+      "mainSymptom": "喉间哮鸣，痰白肢冷",
+      "pathology": "寒痰伏肺，遇感触发，痰气搏击，壅阻气道",
+      "standardTherapy": {
+        "name": "射干麻黄汤",
+        "description": "温肺散寒，化痰平喘",
+        "cards": ["mahuang", "shegan", "xingren", "xixin", "banxia"]
+      },
+      "folkRemedy": {
+        "name": "核桃生姜汤",
+        "description": "核桃仁、生姜同煮，睡前服",
+        "effect": "温肺纳气平喘"
+      },
+      "secretRemedy": {
+        "name": "紫金丹",
+        "description": "砒石配淡豆豉，峻剂逐痰",
+        "effect": "劫痰平喘，治冷哮神效（剧毒慎用）"
+      },
+      "attackDeck": [
+        { "id": "wheezing", "name": "喉间哮鸣", "damage": 18 },
+        { "id": "cold_limbs", "name": "四肢厥冷", "damage": 12 },
+        { "id": "white_phlegm", "name": "痰白黏稠", "damage": 10 },
+        { "id": "chest_tightness", "name": "胸膈满闷", "damage": 15 },
+        { "id": "dyspnea", "name": "喘憋气急", "damage": 20 }
+      ],
+      "baseHealth": 60,
+      "targetHealth": 100,
+      "intentPreview": true
+    },
+    {
+      "id": "asthma_heat",
+      "name": "热哮",
+      "category": "lung",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["喉中痰鸣如吼", "喘而气粗", "胸高胁胀", "痰黄稠难咯", "烦闷不安", "面赤口渴"],
+      "mainSymptom": "哮鸣气粗，痰黄烦渴",
+      "pathology": "痰热蕴肺，壅阻气道，肺失清肃",
+      "standardTherapy": {
+        "name": "定喘汤",
+        "description": "清热宣肺，化痰定喘",
+        "cards": ["mahuang", "huangqin", "sangbaipi", "xingren", "kuanhong"]
+      },
+      "folkRemedy": {
+        "name": "地龙粉",
+        "description": "地龙焙干研粉，每服三克",
+        "effect": "清热止痉平喘"
+      },
+      "secretRemedy": {
+        "name": "猴枣散",
+        "description": "猴枣、羚羊角、麝香等名贵药材配制",
+        "effect": "清热豁痰，开窍定惊，治热哮危症"
+      },
+      "attackDeck": [
+        { "id": "wheezing", "name": "喉间痰鸣", "damage": 18 },
+        { "id": "yellow_phlegm", "name": "痰黄稠厚", "damage": 12 },
+        { "id": "fever", "name": "发热面赤", "damage": 15 },
+        { "id": "chest_tightness", "name": "胸高胁胀", "damage": 15 },
+        { "id": "dyspnea", "name": "喘促气粗", "damage": 20 }
+      ],
+      "baseHealth": 65,
+      "targetHealth": 110,
+      "intentPreview": true
+    },
+    {
+      "id": "lung_abscess",
+      "name": "肺痈",
+      "category": "lung",
+      "probability": "rare",
+      "difficulty": "veryHard",
+      "symptoms": ["发热", "咳嗽", "胸痛", "咳吐腥臭浊痰", "甚则脓血相兼", "口干咽燥"],
+      "mainSymptom": "咳吐脓血腥臭痰",
+      "pathology": "热毒瘀结于肺，肉腐成脓",
+      "standardTherapy": {
+        "name": "千金苇茎汤合如金解毒散",
+        "description": "清肺化瘀消痈",
+        "cards": ["lugen", "yiyiren", "dongguazi", "taoren", "jiegeng"]
+      },
+      "folkRemedy": {
+        "name": "鱼腥草汤",
+        "description": "鲜鱼腥草煮水频服",
+        "effect": "清热解毒，消痈排脓"
+      },
+      "secretRemedy": {
+        "name": "犀黄丸",
+        "description": "犀黄、麝香、乳香、没药配伍",
+        "effect": "解毒消痈，活血散结，治肺痈特效"
+      },
+      "attackDeck": [
+        { "id": "fever", "name": "高热不退", "damage": 20 },
+        { "id": "cough", "name": "咳嗽剧烈", "damage": 15 },
+        { "id": "chest_pain", "name": "胸痛彻背", "damage": 18 },
+        { "id": "pus_blood", "name": "咳吐脓血", "damage": 25 },
+        { "id": "foul_sputum", "name": "腥臭浊痰", "damage": 15 }
+      ],
+      "baseHealth": 70,
+      "targetHealth": 120,
+      "intentPreview": true
+    },
+    {
+      "id": "stomach_cold",
+      "name": "胃寒证",
+      "category": "spleen",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["胃脘冷痛", "得温痛减", "遇寒加重", "口淡不渴", "喜热饮", "纳呆", "泛吐清水"],
+      "mainSymptom": "胃脘冷痛，得温则舒",
+      "pathology": "寒邪客胃，或脾胃阳虚，寒自内生",
+      "standardTherapy": {
+        "name": "良附丸合厚朴温中汤",
+        "description": "温中散寒，理气止痛",
+        "cards": ["gaoliangjiang", "xiangfu", "houpo", "chenpi", "ganjiang"]
+      },
+      "folkRemedy": {
+        "name": "胡椒猪肚汤",
+        "description": "猪肚洗净，胡椒填入，炖烂食用",
+        "effect": "温中散寒，健胃止痛"
+      },
+      "secretRemedy": {
+        "name": "附子理中丸",
+        "description": "炮附子、人参、白术、干姜、甘草",
+        "effect": "温阳祛寒，益气健脾，治胃寒重症"
+      },
+      "attackDeck": [
+        { "id": "cold_pain", "name": "胃脘冷痛", "damage": 18 },
+        { "id": "vomiting_water", "name": "泛吐清水", "damage": 12 },
+        { "id": "cold_limbs", "name": "手足不温", "damage": 10 },
+        { "id": "poor_appetite", "name": "纳呆食少", "damage": 10 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "stomach_heat",
+      "name": "胃热证",
+      "category": "spleen",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["胃脘灼痛", "吞酸嘈杂", "口臭", "牙龈肿痛", "渴喜冷饮", "消谷善饥", "大便秘结"],
+      "mainSymptom": "胃脘灼热，口臭便秘",
+      "pathology": "胃火炽盛，腐熟水谷太过",
+      "standardTherapy": {
+        "name": "清胃散",
+        "description": "清胃泻火，凉血解毒",
+        "cards": ["huanglian", "shengdi", "mudanpi", "shengma", "danggui"]
+      },
+      "folkRemedy": {
+        "name": "苦瓜汁",
+        "description": "鲜苦瓜榨汁，调蜂蜜服用",
+        "effect": "清热泻火，解毒除烦"
+      },
+      "secretRemedy": {
+        "name": "泻心汤",
+        "description": "大黄、黄连、黄芩，苦寒直折",
+        "effect": "泻火解毒，治胃热出血危症"
+      },
+      "attackDeck": [
+        { "id": "burning_pain", "name": "胃脘灼痛", "damage": 18 },
+        { "id": "bad_breath", "name": "口臭龈肿", "damage": 12 },
+        { "id": "gum_swelling", "name": "牙龈肿痛", "damage": 10 },
+        { "id": "constipation", "name": "大便秘结", "damage": 10 }
+      ],
+      "baseHealth": 55,
+      "targetHealth": 85,
+      "intentPreview": true
+    },
+    {
+      "id": "liver_fire",
+      "name": "肝火炽盛证",
+      "category": "liver",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["头晕胀痛", "面红目赤", "口苦口干", "急躁易怒", "耳鸣如潮", "失眠多梦", "胁肋灼痛"],
+      "mainSymptom": "头晕目赤，急躁易怒",
+      "pathology": "肝郁化火，或外感火热之邪，肝火上炎",
+      "standardTherapy": {
+        "name": "龙胆泻肝汤",
+        "description": "清肝泻火，降逆止痛",
+        "cards": ["longdan", "huangqin", "zhizi", "chaihu", "shengdi"]
+      },
+      "folkRemedy": {
+        "name": "菊花决明茶",
+        "description": "菊花、决明子泡水代茶",
+        "effect": "清肝明目，降火"
+      },
+      "secretRemedy": {
+        "name": "当归龙荟丸",
+        "description": "当归、龙胆、芦荟、大黄、黄连等",
+        "effect": "清肝泻火，治肝火重症"
+      },
+      "attackDeck": [
+        { "id": "headache", "name": "头晕胀痛", "damage": 18 },
+        { "id": "red_eyes", "name": "目赤肿痛", "damage": 12 },
+        { "id": "anger", "name": "急躁易怒", "damage": 10 },
+        { "id": "insomnia", "name": "失眠多梦", "damage": 15 },
+        { "id": "hypochondriac_pain", "name": "胁肋灼痛", "damage": 15 }
+      ],
+      "baseHealth": 60,
+      "targetHealth": 100,
+      "intentPreview": true
+    },
+    {
+      "id": "jaundice",
+      "name": "黄疸",
+      "category": "liver",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["目黄", "身黄", "小便黄", "食欲减退", "恶心呕吐", "腹胀", "胁痛"],
+      "mainSymptom": "身目发黄，小便短赤",
+      "pathology": "湿热熏蒸，胆汁不循常道，外溢肌肤",
+      "standardTherapy": {
+        "name": "茵陈蒿汤",
+        "description": "清热利湿，利胆退黄",
+        "cards": ["yinchen", "zhizi", "dahuang"]
+      },
+      "folkRemedy": {
+        "name": "玉米须茶",
+        "description": "玉米须煮水代茶饮",
+        "effect": "利胆退黄，利尿消肿"
+      },
+      "secretRemedy": {
+        "name": "甘露消毒丹",
+        "description": "滑石、茵陈、黄芩、石菖蒲等",
+        "effect": "利湿化浊，清热解毒，治湿热黄疸重症"
+      },
+      "attackDeck": [
+        { "id": "jaundice", "name": "身目发黄", "damage": 20 },
+        { "id": "nausea", "name": "恶心呕吐", "damage": 12 },
+        { "id": "abdominal_pain", "name": "腹胀胁痛", "damage": 15 },
+        { "id": "dark_urine", "name": "小便短赤", "damage": 10 },
+        { "id": "fatigue", "name": "神疲乏力", "damage": 13 }
+      ],
+      "baseHealth": 65,
+      "targetHealth": 110,
+      "intentPreview": true
+    },
+    {
+      "id": "palpitation_heart_deficiency",
+      "name": "心虚心悸",
+      "category": "heart",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["心悸气短", "动则尤甚", "面色苍白", "神疲乏力", "自汗", "易惊恐"],
+      "mainSymptom": "心悸气短，神疲乏力",
+      "pathology": "心气心阳不足，心神失养",
+      "standardTherapy": {
+        "name": "四君子汤合归脾汤",
+        "description": "益气健脾，养血安神",
+        "cards": ["renshen", "baizhu", "fuling", "danggui", "longyanrou"]
+      },
+      "folkRemedy": {
+        "name": "桂圆莲子汤",
+        "description": "桂圆肉、莲子炖服",
+        "effect": "养心安神"
+      },
+      "secretRemedy": {
+        "name": "安神定志丸",
+        "description": "人参、茯苓、茯神、远志、石菖蒲等",
+        "effect": "益气安神，定悸宁心"
+      },
+      "attackDeck": [
+        { "id": "palpitation", "name": "心悸不宁", "damage": 18 },
+        { "id": "shortness_breath", "name": "气短乏力", "damage": 15 },
+        { "id": "fatigue", "name": "神疲懒言", "damage": 12 },
+        { "id": "sweating", "name": "自汗不止", "damage": 10 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "insomnia_heart_spleen",
+      "name": "心脾两虚失眠",
+      "category": "heart",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["不易入睡", "多梦易醒", "心悸健忘", "神疲乏力", "面色萎黄", "食少便溏"],
+      "mainSymptom": "失眠多梦，心悸健忘",
+      "pathology": "思虑过度，劳伤心脾，气血两虚",
+      "standardTherapy": {
+        "name": "归脾汤",
+        "description": "补益心脾，养血安神",
+        "cards": ["danggui", "longyanrou", "renshen", "baizhu", "huangqi", "suanzaoren"]
+      },
+      "folkRemedy": {
+        "name": "百合莲子粥",
+        "description": "百合、莲子、粳米煮粥",
+        "effect": "养心安神，健脾益胃"
+      },
+      "secretRemedy": {
+        "name": "天王补心丹",
+        "description": "生地、当归、麦冬、酸枣仁、远志等",
+        "effect": "滋阴养血，补心安神，治失眠重症"
+      },
+      "attackDeck": [
+        { "id": "insomnia", "name": "彻夜难眠", "damage": 20 },
+        { "id": "dreams", "name": "多梦易醒", "damage": 12 },
+        { "id": "palpitation", "name": "心悸健忘", "damage": 15 },
+        { "id": "fatigue", "name": "神疲乏力", "damage": 13 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "chest_bi_heart",
+      "name": "胸痹心痛",
+      "category": "heart",
+      "probability": "uncommon",
+      "difficulty": "veryHard",
+      "symptoms": ["胸部闷痛", "甚则胸痛彻背", "喘息不得卧", "心悸", "气短", "面色苍白", "汗出肢冷"],
+      "mainSymptom": "胸闷心痛，痛引肩背",
+      "pathology": "心脉痹阻，气血不畅，阳虚阴盛",
+      "standardTherapy": {
+        "name": "瓜蒌薤白白酒汤",
+        "description": "通阳散结，行气祛痰",
+        "cards": ["gualou", "xiebai", "banxia", "zhishi", "guizhi"]
+      },
+      "folkRemedy": {
+        "name": "三七粉",
+        "description": "三七研粉，每服一钱",
+        "effect": "活血化瘀，定痛"
+      },
+      "secretRemedy": {
+        "name": "苏合香丸",
+        "description": "苏合香、冰片、麝香、安息香等",
+        "effect": "芳香开窍，行气温中，治胸痹危症"
+      },
+      "attackDeck": [
+        { "id": "chest_pain", "name": "胸痛彻背", "damage": 25 },
+        { "id": "shortness_breath", "name": "喘息气短", "damage": 18 },
+        { "id": "palpitation", "name": "心悸不宁", "damage": 15 },
+        { "id": "cold_sweat", "name": "冷汗淋漓", "damage": 12 },
+        { "id": "cold_limbs", "name": "肢冷面白", "damage": 15 }
+      ],
+      "baseHealth": 75,
+      "targetHealth": 130,
+      "intentPreview": true
+    },
+    {
+      "id": "edema_yang",
+      "name": "阳水水肿",
+      "category": "kidney",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["眼睑浮肿", "继则四肢及全身皆肿", "来势迅速", "小便短少", "皮肤薄亮", "恶风发热"],
+      "mainSymptom": "眼睑头面先肿，来势急",
+      "pathology": "外感风邪水湿，肺失通调，脾失转输",
+      "standardTherapy": {
+        "name": "越婢加术汤",
+        "description": "疏风清热，宣肺行水",
+        "cards": ["mahuang", "shigao", "baizhu", "gancao", "shengjiang"]
+      },
+      "folkRemedy": {
+        "name": "赤小豆鲤鱼汤",
+        "description": "赤小豆、鲤鱼同煮，食鱼喝汤",
+        "effect": "利水消肿"
+      },
+      "secretRemedy": {
+        "name": "疏凿饮子",
+        "description": "泽泻、商陆、赤小豆、椒目等",
+        "effect": "泻下逐水，疏风发表，治阳水重症"
+      },
+      "attackDeck": [
+        { "id": "edema", "name": "全身浮肿", "damage": 20 },
+        { "id": "oliguria", "name": "小便短少", "damage": 15 },
+        { "id": "fever", "name": "恶风发热", "damage": 12 },
+        { "id": "cough", "name": "咳嗽气喘", "damage": 13 }
+      ],
+      "baseHealth": 60,
+      "targetHealth": 100,
+      "intentPreview": true
+    },
+    {
+      "id": "edema_yin",
+      "name": "阴水水肿",
+      "category": "kidney",
+      "probability": "uncommon",
+      "difficulty": "veryHard",
+      "symptoms": ["身肿腰以下为甚", "按之凹陷不起", "小便短少", "脘腹胀闷", "纳呆便溏", "神倦肢冷"],
+      "mainSymptom": "腰以下水肿，按之凹陷不起",
+      "pathology": "脾肾阳虚，水湿内停，气化不利",
+      "standardTherapy": {
+        "name": "实脾饮",
+        "description": "温阳健脾，行气利水",
+        "cards": ["fuzi", "ganjiang", "baizhu", "fuling", "houpo", "muli"]
+      },
+      "folkRemedy": {
+        "name": "冬瓜皮汤",
+        "description": "冬瓜皮煮水服用",
+        "effect": "利水消肿"
+      },
+      "secretRemedy": {
+        "name": "真武汤",
+        "description": "附子、白术、茯苓、生姜、白芍",
+        "effect": "温阳利水，治肾阳虚衰水肿重症"
+      },
+      "attackDeck": [
+        { "id": "edema", "name": "腰以下肿", "damage": 22 },
+        { "id": "cold_limbs", "name": "肢冷神倦", "damage": 15 },
+        { "id": "fatigue", "name": "神疲乏力", "damage": 12 },
+        { "id": "abdominal_distension", "name": "脘腹胀闷", "damage": 16 },
+        { "id": "oliguria", "name": "小便短少", "damage": 15 }
+      ],
+      "baseHealth": 70,
+      "targetHealth": 120,
+      "intentPreview": true
+    },
+    {
+      "id": "consumption",
+      "name": "虚劳",
+      "category": "qi",
+      "probability": "rare",
+      "difficulty": "veryHard",
+      "symptoms": ["形体消瘦", "面色无华", "神疲乏力", "气短懒言", "纳呆食少", "心悸失眠", "腰膝酸软"],
+      "mainSymptom": "久病虚弱，五脏亏损",
+      "pathology": "先天不足，后天失养，久病体虚，脏腑亏损",
+      "standardTherapy": {
+        "name": "补天大造丸",
+        "description": "补益五脏，填精养血",
+        "cards": ["renshen", "huangqi", "baizhu", "danggui", "shudihuang", "lujiao"]
+      },
+      "folkRemedy": {
+        "name": "阿胶黄酒饮",
+        "description": "阿胶烊化，黄酒冲服",
+        "effect": "补血滋阴"
+      },
+      "secretRemedy": {
+        "name": "大补元煎",
+        "description": "人参、山药、熟地、杜仲、当归等",
+        "effect": "大补气血，培元固本，治虚劳重症"
+      },
+      "attackDeck": [
+        { "id": "emaciation", "name": "形销骨立", "damage": 20 },
+        { "id": "fatigue", "name": "极度疲乏", "damage": 18 },
+        { "id": "palpitation", "name": "心悸失眠", "damage": 15 },
+        { "id": "insomnia", "name": "夜不能寐", "damage": 12 },
+        { "id": "lumbar_pain", "name": "腰膝酸软", "damage": 15 },
+        { "id": "anemia", "name": "面色萎黄", "damage": 10 }
+      ],
+      "baseHealth": 80,
+      "targetHealth": 140,
+      "intentPreview": true
+    },
+    {
+      "id": "stroke_yang_closure",
+      "name": "中风阳闭",
+      "category": "internal",
+      "probability": "rare",
+      "difficulty": "terminal",
+      "symptoms": ["突然昏仆", "牙关紧闭", "两手握固", "面赤身热", "气粗口臭", "躁扰不宁", "二便闭塞"],
+      "mainSymptom": "突然昏仆，牙关紧闭，面赤身热",
+      "pathology": "肝阳暴亢，阳升风动，气血上逆，蒙蔽清窍",
+      "standardTherapy": {
+        "name": "至宝丹合羚角钩藤汤",
+        "description": "清热开窍，化痰熄风",
+        "cards": ["lingyangjiao", "gouteng", "shijueming", "zhuli", "beimu"]
+      },
+      "folkRemedy": {
+        "name": "安宫牛黄丸",
+        "description": "牛黄、麝香、冰片、朱砂等",
+        "effect": "清热开窍，豁痰解毒，急救神药"
+      },
+      "secretRemedy": {
+        "name": "三宝丹",
+        "description": "由至宝丹、安宫牛黄丸等化裁",
+        "effect": "三宝齐施，起死回生，中风急救至宝"
+      },
+      "attackDeck": [
+        { "id": "coma", "name": "神志昏迷", "damage": 30 },
+        { "id": "trismus", "name": "牙关紧闭", "damage": 18 },
+        { "id": "fever", "name": "面赤身热", "damage": 15 },
+        { "id": "restlessness", "name": "躁扰不宁", "damage": 12 },
+        { "id": "constipation", "name": "二便闭塞", "damage": 15 },
+        { "id": "hypertension", "name": "肝阳上亢", "damage": 20 }
+      ],
+      "baseHealth": 90,
+      "targetHealth": 160,
+      "intentPreview": true
+    },
+    {
+      "id": "stroke_yin_closure",
+      "name": "中风阴闭",
+      "category": "internal",
+      "probability": "rare",
+      "difficulty": "terminal",
+      "symptoms": ["突然昏仆", "牙关紧闭", "两手握固", "面白唇暗", "静卧不烦", "四肢不温", "痰涎壅盛"],
+      "mainSymptom": "突然昏仆，牙关紧闭，面白肢冷",
+      "pathology": "痰湿偏盛，风挟湿痰，上蒙清窍，内闭经络",
+      "standardTherapy": {
+        "name": "苏合香丸合涤痰汤",
+        "description": "温开透窍，豁痰熄风",
+        "cards": ["suhexiang", "shichangpu", "banxia", "danxing", "chenpi"]
+      },
+      "folkRemedy": {
+        "name": "通关散吹鼻",
+        "description": "细辛、牙皂研末，吹入鼻中取嚏",
+        "effect": "开窍醒神"
+      },
+      "secretRemedy": {
+        "name": "神香苏合丸",
+        "description": "苏合香、安息香、冰片、丁香等",
+        "effect": "温通开窍，行气止痛，中风阴闭急救"
+      },
+      "attackDeck": [
+        { "id": "coma", "name": "神志昏迷", "damage": 30 },
+        { "id": "trismus", "name": "牙关紧闭", "damage": 18 },
+        { "id": "cold_limbs", "name": "四肢厥冷", "damage": 15 },
+        { "id": "phlegm", "name": "痰涎壅盛", "damage": 20 },
+        { "id": "pale_face", "name": "面白唇暗", "damage": 12 }
+      ],
+      "baseHealth": 85,
+      "targetHealth": 150,
+      "intentPreview": true
+    },
+    {
+      "id": "epilepsy",
+      "name": "痫病",
+      "category": "internal",
+      "probability": "rare",
+      "difficulty": "veryHard",
+      "symptoms": ["突然昏仆", "两目上视", "口吐涎沫", "四肢抽搐", "口中怪叫", "移时苏醒", "醒后如常"],
+      "mainSymptom": "发作性昏仆抽搐，口吐白沫",
+      "pathology": "先天遗传，或脑部外伤，痰浊内生，风痰上扰，蒙蔽清窍",
+      "standardTherapy": {
+        "name": "定痫丸",
+        "description": "涤痰熄风，开窍定痫",
+        "cards": ["tianma", "gouteng", "banxia", "danxing", "shichangpu", "zhuli"]
+      },
+      "folkRemedy": {
+        "name": "蝉蜕散",
+        "description": "蝉蜕研末，温酒送服",
+        "effect": "熄风止痉"
+      },
+      "secretRemedy": {
+        "name": "紫金丹",
+        "description": "砒石、淡豆豉等，峻剂逐痰",
+        "effect": "劫痰开窍，治痫神效（有毒慎用）"
+      },
+      "attackDeck": [
+        { "id": "convulsion", "name": "四肢抽搐", "damage": 25 },
+        { "id": "foaming", "name": "口吐白沫", "damage": 18 },
+        { "id": "loss_consciousness", "name": "突然昏仆", "damage": 22 },
+        { "id": "tongue_bite", "name": "舌咬伤", "damage": 10 },
+        { "id": "incontinence", "name": "二便失禁", "damage": 15 }
+      ],
+      "baseHealth": 70,
+      "targetHealth": 120,
+      "intentPreview": true
+    },
+    {
+      "id": "malaria",
+      "name": "疟疾",
+      "category": "external",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["寒战壮热", "休作有时", "头痛剧烈", "面赤口渴", "全身酸痛", "汗出热退"],
+      "mainSymptom": "寒热往来，休作有时",
+      "pathology": "疟邪侵入人体，伏于半表半里，出入营卫之间",
+      "standardTherapy": {
+        "name": "柴胡截疟饮",
+        "description": "和解少阳，截疟祛邪",
+        "cards": ["chaihu", "huangqin", "changshan", "caoguo", "qinghao"]
+      },
+      "folkRemedy": {
+        "name": "青蒿汁",
+        "description": "鲜青蒿捣汁服用",
+        "effect": "清热截疟"
+      },
+      "secretRemedy": {
+        "name": "截疟七宝饮",
+        "description": "常山、草果、槟榔、青皮等",
+        "effect": "截疟除痰，治疟疾特效"
+      },
+      "attackDeck": [
+        { "id": "chills", "name": "寒战鼓栗", "damage": 20 },
+        { "id": "high_fever", "name": "壮热口渴", "damage": 22 },
+        { "id": "headache", "name": "头痛欲裂", "damage": 18 },
+        { "id": "body_ache", "name": "全身酸痛", "damage": 15 },
+        { "id": "sweating", "name": "汗出热退", "damage": 10 }
+      ],
+      "baseHealth": 60,
+      "targetHealth": 100,
+      "intentPreview": true
+    },
+    {
+      "id": "bi_syndrome_wind_cold_damp",
+      "name": "风寒湿痹",
+      "category": "limb",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["关节酸痛", "屈伸不利", "遇寒加重", "得热则减", "阴雨天尤甚", "局部皮色不红"],
+      "mainSymptom": "关节酸痛，遇寒加重",
+      "pathology": "风寒湿邪侵袭，闭阻经络关节，气血运行不畅",
+      "standardTherapy": {
+        "name": "蠲痹汤",
+        "description": "祛风散寒，除湿通络",
+        "cards": ["qianghuo", "fangfeng", "jianghuo", "danggui", "huangqi", "guizhi"]
+      },
+      "folkRemedy": {
+        "name": "艾叶熏洗",
+        "description": "艾叶煮水熏洗患处",
+        "effect": "温经散寒，通络止痛"
+      },
+      "secretRemedy": {
+        "name": "小活络丹",
+        "description": "川乌、草乌、地龙、天南星等",
+        "effect": "温经散寒，除湿化痰，通络止痛（有毒）"
+      },
+      "attackDeck": [
+        { "id": "joint_pain", "name": "关节酸痛", "damage": 18 },
+        { "id": "stiffness", "name": "屈伸不利", "damage": 15 },
+        { "id": "cold_aggravation", "name": "遇寒加重", "damage": 12 },
+        { "id": "swelling", "name": "关节肿胀", "damage": 10 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "headache_wind_cold",
+      "name": "风寒头痛",
+      "category": "internal",
+      "probability": "common",
+      "difficulty": "easy",
+      "symptoms": ["头痛连及项背", "恶风畏寒", "遇风尤剧", "常喜裹头", "口不渴"],
+      "mainSymptom": "头痛连项，恶风寒",
+      "pathology": "风寒之邪外袭，循太阳经上犯头目",
+      "standardTherapy": {
+        "name": "川芎茶调散",
+        "description": "疏风散寒止痛",
+        "cards": ["chuanxiong", "jingjie", "fangfeng", "xixin", "bohe"]
+      },
+      "folkRemedy": {
+        "name": "生姜葱白汤",
+        "description": "生姜、葱白煮水服用",
+        "effect": "辛温解表，散寒止痛"
+      },
+      "secretRemedy": {
+        "name": "都梁丸",
+        "description": "白芷研末，蜜丸服用",
+        "effect": "祛风散寒，通窍止痛，治风寒头痛特效"
+      },
+      "attackDeck": [
+        { "id": "headache", "name": "头痛连项", "damage": 15 },
+        { "id": "chill", "name": "恶风寒", "damage": 12 },
+        { "id": "neck_stiffness", "name": "项背强急", "damage": 10 },
+        { "id": "fear_wind", "name": "遇风加重", "damage": 8 }
+      ],
+      "baseHealth": 40,
+      "targetHealth": 70,
+      "intentPreview": true
+    },
+    {
+      "id": "dizziness_phlegm",
+      "name": "痰湿眩晕",
+      "category": "internal",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["头晕目眩", "头重如裹", "胸闷恶心", "呕吐痰涎", "食少多寐", "舌苔白腻"],
+      "mainSymptom": "头晕头重，胸闷恶心",
+      "pathology": "脾虚生痰，痰湿中阻，清阳不升，浊阴不降",
+      "standardTherapy": {
+        "name": "半夏白术天麻汤",
+        "description": "燥湿祛痰，健脾和胃",
+        "cards": ["banxia", "baizhu", "tianma", "fuling", "chenpi"]
+      },
+      "folkRemedy": {
+        "name": "生姜半夏汤",
+        "description": "生姜、半夏煮水服用",
+        "effect": "化痰止呕"
+      },
+      "secretRemedy": {
+        "name": "定眩汤",
+        "description": "半夏、天麻、白术、茯苓、泽泻等",
+        "effect": "化痰熄风，定眩止晕，治痰眩特效"
+      },
+      "attackDeck": [
+        { "id": "dizziness", "name": "头晕目眩", "damage": 18 },
+        { "id": "nausea", "name": "恶心呕吐", "damage": 12 },
+        { "id": "heaviness", "name": "头重如裹", "damage": 15 },
+        { "id": "drowsiness", "name": "嗜睡多寐", "damage": 10 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "depression_liver_stagnation",
+      "name": "肝气郁结郁证",
+      "category": "internal",
+      "probability": "common",
+      "difficulty": "normal",
+      "symptoms": ["精神抑郁", "情绪不宁", "胸胁胀痛", "痛无定处", "脘闷嗳气", "善太息", "妇女月经不调"],
+      "mainSymptom": "情志抑郁，胸胁胀满",
+      "pathology": "情志不遂，肝气郁结，气机不畅",
+      "standardTherapy": {
+        "name": "柴胡疏肝散",
+        "description": "疏肝解郁，理气畅中",
+        "cards": ["chaihu", "xiangfu", "chuanxiong", "zhike", "chenpi"]
+      },
+      "folkRemedy": {
+        "name": "玫瑰花茶",
+        "description": "玫瑰花泡水代茶饮",
+        "effect": "疏肝理气，解郁安神"
+      },
+      "secretRemedy": {
+        "name": "越鞠丸",
+        "description": "苍术、香附、川芎、神曲、栀子",
+        "effect": "行气解郁，治六郁之病"
+      },
+      "attackDeck": [
+        { "id": "depression", "name": "精神抑郁", "damage": 18 },
+        { "id": "hypochondriac_pain", "name": "胸胁胀痛", "damage": 15 },
+        { "id": "sighing", "name": "善太息", "damage": 10 },
+        { "id": "irregular_menstruation", "name": "月经不调", "damage": 12 }
+      ],
+      "baseHealth": 50,
+      "targetHealth": 80,
+      "intentPreview": true
+    },
+    {
+      "id": "strangury_stone",
+      "name": "石淋",
+      "category": "kidney",
+      "probability": "uncommon",
+      "difficulty": "hard",
+      "symptoms": ["尿中夹砂石", "排尿涩痛", "尿流中断", "腰腹绞痛", "尿中带血", "口苦"],
+      "mainSymptom": "尿中砂石，腰腹绞痛",
+      "pathology": "湿热蕴结下焦，煎熬尿液，结为砂石",
+      "standardTherapy": {
+        "name": "石韦散",
+        "description": "清热利湿，排石通淋",
+        "cards": ["shiwei", "haijinsha", "jinqiancao", "jineijin", "cheqianzi"]
+      },
+      "folkRemedy": {
+        "name": "核桃仁酥",
+        "description": "核桃仁炒黄研末，糖水送服",
+        "effect": "补肾排石"
+      },
+      "secretRemedy": {
+        "name": "琥珀散",
+        "description": "琥珀、海金沙、金钱草等",
+        "effect": "化石通淋，治石淋特效"
+      },
+      "attackDeck": [
+        { "id": "painful_urination", "name": "排尿涩痛", "damage": 20 },
+        { "id": "kidney_pain", "name": "腰腹绞痛", "damage": 25 },
+        { "id": "hematuria", "name": "尿中带血", "damage": 15 },
+        { "id": "urinary_tract", "name": "尿流中断", "damage": 10 }
+      ],
+      "baseHealth": 60,
+      "targetHealth": 100,
+      "intentPreview": true
+    }
+  ]
+}
